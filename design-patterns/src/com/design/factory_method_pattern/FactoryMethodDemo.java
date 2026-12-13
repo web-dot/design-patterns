@@ -1,0 +1,57 @@
+package com.design.factory_method_pattern;
+
+interface Notification {
+	void send(String message);
+}
+
+class EmailNotification implements Notification{
+	@Override
+	public void send(String message) {
+		System.out.println("Sending EMAIL: " + message);
+	}
+}
+
+class SmsNotification implements Notification{
+	@Override
+	public void send(String message) {
+		System.out.println("Sending SMS: " + message);
+	}
+}
+
+// creator : declares factory method
+abstract class NotificationSender{
+	// The factory method: subclasses decide which notification to create
+	protected abstract Notification createNotification();
+	
+	// Business logic that uses the product without knowing its concrete class
+	public void notifyUser(String message) {
+		Notification notification = createNotification();
+		notification.send(message);
+	}
+}
+
+
+// Concrete creators
+class EmailSender extends NotificationSender{
+	@Override
+	protected Notification createNotification() {
+		return new EmailNotification();
+	}
+}
+
+class SmsSender extends NotificationSender{
+	@Override
+	protected Notification createNotification() {
+		return new SmsNotification();
+	}
+}
+
+public class FactoryMethodDemo {
+	public static void main(String[] args) {
+		NotificationSender sender = new EmailSender();
+		sender.notifyUser("Your order has shipped");
+		
+		sender = new SmsSender();
+		sender.notifyUser("Your OTP is 173563");
+	}
+}
