@@ -1,5 +1,11 @@
 package com.design.factory_method_pattern;
 
+/**
+ * Defines a method for creating an object in a base class, but lets subclasses decide which
+ * concrete class is instantiated. The code that uses the object works only with the product's 
+ * interface.
+ * */
+
 interface Notification {
 	void send(String message);
 }
