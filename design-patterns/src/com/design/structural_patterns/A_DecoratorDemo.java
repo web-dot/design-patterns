@@ -4,7 +4,7 @@ package com.design.structural_patterns;
  * Adds extra behavior to an object by wrapping it in another object that has the same interface.
  * Wrappers can be stacked at runtime, which is a flexible alternative to creating many 
  * subclasses.
- * 
+ * Note: check spiral notebook -P-36 for UML
  * */
 
 interface Coffee{
